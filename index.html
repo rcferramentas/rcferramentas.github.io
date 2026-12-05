@@ -802,6 +802,11 @@ header.top .icon-btn{transition:width .35s var(--ease),height .35s var(--ease),f
   .topbar.slim header.top .icon-btn{width:34px;height:34px;font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){header.top .wrap,.rc-top,header.top .icon-btn{transition:none}}
+
+/* raio do topo: reflexo passando por dentro do amarelo */
+.top-ship i::before,.notice-m i::before{background:linear-gradient(115deg,#FFC93C 0%,#FFC93C 34%,#FFFFFF 46%,#FFFFFF 54%,#FFC93C 66%,#FFC93C 100%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:raio 2.6s cubic-bezier(.45,0,.25,1) infinite}
+@keyframes raio{0%{background-position:100% 0}45%{background-position:0% 0}100%{background-position:0% 0}}
+@media (prefers-reduced-motion:reduce){.top-ship i::before,.notice-m i::before{animation:none;background-position:50% 0}}
 </style>
 <!-- UTMify: pixel -->
 <script>
