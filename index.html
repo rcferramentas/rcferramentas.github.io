@@ -1287,14 +1287,14 @@ i.ph-lightning::before{background:linear-gradient(115deg,#FFC93C 0%,#FFC93C 34%,
   document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 })();
 
-// rastreio de cliques + repasse de UTM e quantidade ao checkout
+// rastreio de cliques + quantidade e cor ao checkout (mantém o que a UTMify já colocou no link)
 (function(){
   window.dataLayer=window.dataLayer||[];
   const utm=new URLSearchParams(location.search);
   document.addEventListener('click',e=>{const el=e.target.closest('[data-btn]');if(!el)return;
     dataLayer.push({event:'clique_botao',botao:el.dataset.btn});
     if(el.hasAttribute('data-checkout')&&el.id!=='cart-go'&&!el.getAttribute('href').startsWith('[')){
-      const u=new URL(el.href,location.href);utm.forEach((v,k)=>{if(k.startsWith('utm_'))u.searchParams.set(k,v)});
+      const u=new URL(el.href,location.href);utm.forEach((v,k)=>{if(!u.searchParams.has(k))u.searchParams.set(k,v)});
       u.searchParams.set('qty',window.__qty());if(window.__cor)u.searchParams.set('cor',window.__cor());el.href=u.toString();}
   });
 })();
