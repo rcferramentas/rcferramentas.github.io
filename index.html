@@ -783,6 +783,25 @@ header.top .logo{display:flex;align-items:center}
 footer{background:#F5F5F5}
 .hot .eyebrow.bf-eb,.eyebrow.bf-eb{color:#fff}
 .eyebrow.bf-eb i{color:#FFC93C}
+
+/* barra do topo fixa: afina ao rolar, texto do meio mantém o tamanho */
+.topbar{position:sticky;top:0;z-index:60}
+.topbar header.top{position:relative;top:auto}
+.top-sentinel{position:absolute;top:0;left:0;width:1px;height:24px;pointer-events:none}
+html{scroll-padding-top:72px}
+header.top .wrap{transition:height .35s var(--ease)}
+.rc-top{transition:height .35s var(--ease)}
+header.top .icon-btn{transition:width .35s var(--ease),height .35s var(--ease),font-size .35s var(--ease)}
+.topbar.slim header.top{box-shadow:0 6px 18px -10px rgba(80,0,5,.55)}
+.topbar.slim header.top .wrap{height:42px}
+.topbar.slim .rc-top{height:24px}
+.topbar.slim header.top .icon-btn{width:36px;height:36px;font-size:18px}
+@media (max-width:767px){
+  .topbar.slim header.top .wrap{height:38px}
+  .topbar.slim .rc-top{height:21px}
+  .topbar.slim header.top .icon-btn{width:34px;height:34px;font-size:17px}
+}
+@media (prefers-reduced-motion:reduce){header.top .wrap,.rc-top,header.top .icon-btn{transition:none}}
 </style>
 <!-- UTMify: pixel -->
 <script>
@@ -796,6 +815,7 @@ footer{background:#F5F5F5}
 </head>
 <body ontouchstart="">
 
+<div class="topbar" id="topbar">
 <div class="notice notice-m"><i class="ph-fill ph-lightning"></i>Black Friday: R$ 127,90 no Pix e frete grátis</div>
 
 <header class="top">
@@ -808,6 +828,8 @@ footer{background:#F5F5F5}
     </nav>
   </div>
 </header>
+</div>
+<div class="top-sentinel" id="top-sentinel" aria-hidden="true"></div>
 
 <main>
 <div class="wrap">
@@ -1295,5 +1317,9 @@ footer{background:#F5F5F5}
 </script>
 <!-- UTMify: UTMs até o checkout -->
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
+<script>
+(function(){const b=document.getElementById('topbar'),t=document.getElementById('top-sentinel');if(!b||!t||!('IntersectionObserver' in window))return;
+new IntersectionObserver(([e])=>b.classList.toggle('slim',!e.isIntersecting)).observe(t);})();
+</script>
 </body>
 </html>
