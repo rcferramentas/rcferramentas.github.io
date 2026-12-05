@@ -9,10 +9,75 @@
 <meta name="theme-color" content="#222222">
 <link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
 <link rel="apple-touch-icon" href="img/favicon-180.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@112,800&family=Figtree:wght@500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/bold/style.css">
+<style id="fontes">
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 112%;
+  font-display: swap;
+  src: url(fonts/Archivo-700-1.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 800;
+  font-stretch: 112%;
+  font-display: swap;
+  src: url(fonts/Archivo-800-2.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(fonts/Figtree-500-3.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Figtree-600-4.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Figtree';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url(fonts/Figtree-700-5.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(fonts/Montserrat-600-6.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Montserrat';
+  font-style: normal;
+  font-weight: 800;
+  font-display: swap;
+  src: url(fonts/Montserrat-800-7.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Share Tech Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(fonts/ShareTechMono-400-8.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face{font-family:'Phosphor-Bold';src:url(fonts/Phosphor-Bold.woff2) format('woff2');font-weight:normal;font-style:normal;font-display:block}.ph-bold{font-family:'Phosphor-Bold'!important;speak:never;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.ph-bold.ph-arrow-left:before{content:"\e058"}.ph-bold.ph-arrow-u-up-left:before{content:"\e08a"}.ph-bold.ph-arrows-counter-clockwise:before{content:"\e096"}.ph-bold.ph-battery-charging:before{content:"\e0ba"}.ph-bold.ph-car-battery:before{content:"\ee30"}.ph-bold.ph-caret-left:before{content:"\e138"}.ph-bold.ph-caret-right:before{content:"\e13a"}.ph-bold.ph-chat-centered-text:before{content:"\e166"}.ph-bold.ph-check:before{content:"\e182"}.ph-bold.ph-check-circle:before{content:"\e184"}.ph-bold.ph-cookie:before{content:"\e6ca"}.ph-bold.ph-currency-circle-dollar:before{content:"\e54c"}.ph-bold.ph-flashlight:before{content:"\e246"}.ph-bold.ph-gauge:before{content:"\e628"}.ph-bold.ph-identification-card:before{content:"\e2c8"}.ph-bold.ph-lightning:before{content:"\e2de"}.ph-bold.ph-link-simple:before{content:"\e2e6"}.ph-bold.ph-list-checks:before{content:"\eadc"}.ph-bold.ph-list-numbers:before{content:"\e2f6"}.ph-bold.ph-lock-key:before{content:"\e2fe"}.ph-bold.ph-package:before{content:"\e390"}.ph-bold.ph-pix-logo:before{content:"\ecc2"}.ph-bold.ph-plug:before{content:"\e946"}.ph-bold.ph-question:before{content:"\e3e8"}.ph-bold.ph-seal-check:before{content:"\e606"}.ph-bold.ph-share-network:before{content:"\e408"}.ph-bold.ph-shield-check:before{content:"\e40c"}.ph-bold.ph-storefront:before{content:"\e470"}.ph-bold.ph-target:before{content:"\e47c"}.ph-bold.ph-timer:before{content:"\e492"}.ph-bold.ph-tire:before{content:"\edd2"}.ph-bold.ph-truck:before{content:"\e4b4"}.ph-bold.ph-user-list:before{content:"\e73c"}.ph-bold.ph-wind:before{content:"\e5d2"}.ph-bold.ph-x:before{content:"\e4f6"}.ph-bold.ph-x-circle:before{content:"\e4f8"}@font-face{font-family:'Phosphor-Fill';src:url(fonts/Phosphor-Fill.woff2) format('woff2');font-weight:normal;font-style:normal;font-display:block}.ph-fill{font-family:'Phosphor-Fill'!important;speak:never;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.ph-fill.ph-arrow-left:before{content:"\e058"}.ph-fill.ph-arrow-u-up-left:before{content:"\e08a"}.ph-fill.ph-arrows-counter-clockwise:before{content:"\e096"}.ph-fill.ph-battery-charging:before{content:"\e0ba"}.ph-fill.ph-car-battery:before{content:"\ee30"}.ph-fill.ph-caret-left:before{content:"\e138"}.ph-fill.ph-caret-right:before{content:"\e13a"}.ph-fill.ph-chat-centered-text:before{content:"\e166"}.ph-fill.ph-check:before{content:"\e182"}.ph-fill.ph-check-circle:before{content:"\e184"}.ph-fill.ph-cookie:before{content:"\e6ca"}.ph-fill.ph-currency-circle-dollar:before{content:"\e54c"}.ph-fill.ph-flashlight:before{content:"\e246"}.ph-fill.ph-gauge:before{content:"\e628"}.ph-fill.ph-identification-card:before{content:"\e2c8"}.ph-fill.ph-lightning:before{content:"\e2de"}.ph-fill.ph-link-simple:before{content:"\e2e6"}.ph-fill.ph-list-checks:before{content:"\eadc"}.ph-fill.ph-list-numbers:before{content:"\e2f6"}.ph-fill.ph-lock-key:before{content:"\e2fe"}.ph-fill.ph-package:before{content:"\e390"}.ph-fill.ph-pix-logo:before{content:"\ecc2"}.ph-fill.ph-plug:before{content:"\e946"}.ph-fill.ph-question:before{content:"\e3e8"}.ph-fill.ph-seal-check:before{content:"\e606"}.ph-fill.ph-share-network:before{content:"\e408"}.ph-fill.ph-shield-check:before{content:"\e40c"}.ph-fill.ph-storefront:before{content:"\e470"}.ph-fill.ph-target:before{content:"\e47c"}.ph-fill.ph-timer:before{content:"\e492"}.ph-fill.ph-tire:before{content:"\edd2"}.ph-fill.ph-truck:before{content:"\e4b4"}.ph-fill.ph-user-list:before{content:"\e73c"}.ph-fill.ph-wind:before{content:"\e5d2"}.ph-fill.ph-x:before{content:"\e4f6"}.ph-fill.ph-x-circle:before{content:"\e4f8"}
+</style>
 <style>
 :root{--ink:#222;--txt:#2A2A2A;--txt-2:#5C5C5C;--line:#E8E8E8;--acc:#E0020F;--acc-d:#B9000C;--tint:#FFF2F3;--bg:#F5F5F5}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -57,7 +122,7 @@ footer img{height:34px;width:auto}
 </style>
 </head>
 <body>
-<header><div class="wrap"><a href="./" aria-label="Voltar para a página do produto"><img src="img/rc-logo-branco.png" alt="RC Ferramentas" width="160" height="61"></a><a class="back" href="./" data-btn="voltar-produto-topo"><i class="ph-bold ph-arrow-left"></i>Voltar <span>para o produto</span></a></div></header>
+<header><div class="wrap"><a href="./" aria-label="Voltar para a página do produto"><img src="img/rc-logo-branco.webp" alt="RC Ferramentas" width="160" height="61"></a><a class="back" href="./" data-btn="voltar-produto-topo"><i class="ph-bold ph-arrow-left"></i>Voltar <span>para o produto</span></a></div></header>
 <main><div class="wrap">
 <p class="eb">Política</p>
 <h1>Trocas e devoluções</h1>
@@ -83,7 +148,7 @@ footer img{height:34px;width:auto}
 <nav class="more" aria-label="Outras páginas"><a href="trocas-e-devolucoes.html" aria-current="page">Trocas e devoluções</a><a href="privacidade.html">Privacidade</a><a href="atendimento.html">Atendimento</a></nav>
 <a class="cta" href="./" data-btn="voltar-produto-fim"><i class="ph-bold ph-arrow-left"></i>Voltar para o produto</a>
 </div></main>
-<footer><div class="wrap"><span>Vendido e entregue pela RC Ferramentas</span></div><div class="wrap"><div class="foot-legal" style="width:100%;text-align:center;font-size:12.5px;line-height:1.6;opacity:.75;margin-top:18px;padding-top:14px;border-top:1px solid rgba(128,128,128,.25)">RC FERRAMENTAS LTDA | Todos os direitos reservados</div></div></footer>
+<footer><div class="wrap"><span>Vendido e entregue pela RC Ferramentas</span></div><div class="wrap"><div class="foot-legal" style="width:100%;text-align:center;font-size:12.5px;line-height:1.6;color:#5F5F5F;margin-top:18px;padding-top:14px;border-top:1px solid rgba(128,128,128,.25)">RC FERRAMENTAS LTDA | Todos os direitos reservados</div></div></footer>
 <script>document.addEventListener('contextmenu',e=>{if(e.target.tagName==='IMG')e.preventDefault()});document.addEventListener('dragstart',e=>{if(e.target.tagName==='IMG')e.preventDefault()});</script>
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
 </body>
