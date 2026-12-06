@@ -885,6 +885,63 @@ i.ph-lightning::before{background:linear-gradient(115deg,#FFC93C 0%,#FFC93C 34%,
 @media (prefers-reduced-motion:reduce){.tag::after{animation:none;display:none}}
 .assure i{color:var(--ok)!important}
 .save{color:#14663A}.crumbs a{text-decoration:underline;text-underline-offset:2px}.mq-u{color:#5F5F5F}
+
+/* repaginação: hierarquia da compra, preço e confiança */
+.buy h1{font-size:clamp(26px,2.7vw,36px);line-height:1.08;margin:10px 0 10px}
+.buy .lead{font-size:16.5px}
+.rating{align-items:center;gap:8px;margin-top:12px}
+.rating .score{color:var(--txt);font-weight:700}
+.rating .stars{font-size:19px}
+.rating .rc{display:inline;font-size:14.5px}
+.price-box{position:relative;overflow:hidden;background:#fff;border:1.5px solid #FFD3D6;border-radius:16px;padding:22px 22px 20px;margin:20px 0 4px;box-shadow:0 1px 2px rgba(120,0,8,.05),0 14px 30px -18px rgba(185,0,12,.35)}
+.price-box::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,#E0020F,#B9000C)}
+.price-box .bf-tag{margin-bottom:12px}
+.price-box .old{font-size:15px;display:flex;align-items:center;gap:2px}
+.price-box .price{font-size:clamp(42px,4.6vw,54px);line-height:1;margin:6px 0 12px;color:var(--acc-d)}
+.pb-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.pb-row .fg-badge,.pb-row .save{display:inline-flex;align-items:center;margin:0;min-height:28px;padding:0 10px;border-radius:6px;line-height:1}
+.pb-row .save{font-size:14px}
+.colors{margin-top:22px}
+.funcs{margin:20px 0 22px}
+.funcs li{border-radius:12px;padding:14px 8px}
+.qty-row{margin-bottom:0}
+.btn{min-height:60px;font-size:18.5px;letter-spacing:.01em;border-radius:10px}
+.sticky-buy .btn{min-height:48px;font-size:16px}
+.safe-line{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 0 0;font-size:13.5px;color:var(--txt-2);text-align:center}
+.safe-line i{font-size:15px;color:var(--ok)}
+.assure{grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.assure div{align-items:center;background:#F6FAF7;border:1px solid #DDEFE3;border-radius:12px;padding:11px 12px;font-size:13px;gap:10px}
+.assure div i{width:34px;height:34px;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:19px;box-shadow:0 0 0 1px #DDEFE3}
+.assure b{font-size:14px;line-height:1.25}
+.seller{margin-top:16px}
+.final-trust{list-style:none;display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:14px;font-size:14px;font-weight:600;color:var(--txt-2)}
+.final-trust li{display:inline-flex;align-items:center;gap:6px}
+.final-trust i{font-size:17px;color:var(--ok)}
+.hot .final-card .pb-row{margin-top:10px}
+.hot .final-card .price{font-size:clamp(40px,4.4vw,52px);margin-top:4px}
+.sec-head h2{letter-spacing:-.025em}
+.rv-sum{border-radius:16px}
+.rv-card{border-radius:16px}
+@media (max-width:767px){
+  .buy h1{font-size:25px}
+  .price-box{padding:20px 18px 18px}
+  .assure{grid-template-columns:1fr 1fr}
+  .assure div{flex-direction:column;align-items:flex-start;gap:8px;padding:12px}
+  .final-trust{justify-content:center}
+  .hot .final-card{text-align:left}
+}
+.funcs{gap:8px;margin:18px 0 18px}
+.funcs li{display:flex;align-items:center;justify-content:center;gap:8px;padding:10px 8px;text-align:left;font-size:13px}
+.funcs i{margin:0;font-size:22px;flex:none}
+.price-box{padding:18px 20px 18px;margin-top:16px}
+.price-box .price{margin:4px 0 10px}
+@media (max-width:767px){
+  .funcs{grid-template-columns:repeat(4,1fr);gap:6px}
+  .funcs li{flex-direction:column;gap:4px;padding:9px 4px;text-align:center;font-size:11.5px;line-height:1.2}
+  .funcs i{font-size:20px}
+  .safe-line{justify-content:flex-start;text-align:left}
+}
+.hot .final-card h2{margin-top:14px}
 </style>
 <!-- UTMify: pixel -->
 <script>
@@ -958,14 +1015,13 @@ i.ph-lightning::before{background:linear-gradient(115deg,#FFC93C 0%,#FFC93C 34%,
       <h1>Compressor de Ar Portátil com Auxiliar de Partida 8000mAh</h1>
       <p class="lead">Enche pneu, dá partida na bateria arriada, carrega o celular e ilumina. Cabe no porta-luvas.</p>
 
-            <a class="rating" href="#avaliacoes" data-btn="nota-topo"><span class="score">5.0</span><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span></a>
+            <a class="rating" href="#avaliacoes" data-btn="nota-topo"><span class="score">5.0</span><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span><span class="rc">18 avaliações</span></a>
 
       <div class="price-box">
         <div class="bf-tag"><i class="ph-fill ph-lightning"></i>Oferta Black Friday</div>
         <div class="old">De R$ 600,00 <span class="off">-79%</span></div>
         <div class="price">R$ 127,90</div>
-        <div class="fg-badge">FRETE GRÁTIS</div>
-        <div class="save">Você economiza R$ 472,10</div>
+        <div class="pb-row"><span class="fg-badge">FRETE GRÁTIS</span><span class="save">Você economiza R$ 472,10</span></div>
       </div>
 
       <div class="colors">
@@ -996,7 +1052,13 @@ i.ph-lightning::before{background:linear-gradient(115deg,#FFC93C 0%,#FFC93C 34%,
         <a class="btn" href="https://seguro.lojarcoficialferramentas.com/checkout/Z-05HBC12AEU2637857" data-btn="comprar-topo" data-checkout>Comprar agora</a>
       </div>
 
-      <div class="stock">Em estoque, pronto para envio</div>
+      <p class="safe-line"><i class="ph-bold ph-lock-key"></i>Pagamento protegido e 7 dias para devolver.</p>
+      <div class="assure">
+        <div><i class="ph-bold ph-shield-check"></i><span><b>Garantia de 30 dias</b>Contra defeito de fabricação</span></div>
+        <div><i class="ph-bold ph-truck"></i><span><b>Frete grátis</b>Para todo o Brasil</span></div>
+        <div><i class="ph-bold ph-storefront"></i><span><b>Loja física</b>Sai do nosso estoque</span></div>
+        <div><i class="ph-bold ph-seal-check"></i><span><b>Loja oficial</b>Vendido pela RC Ferramentas</span></div>
+      </div>
       <div class="seller seller-box">
         <div class="seller-top">
 
@@ -1012,12 +1074,6 @@ i.ph-lightning::before{background:linear-gradient(115deg,#FFC93C 0%,#FFC93C 34%,
         </div>
       </div>
 
-      <div class="assure">
-        <div><i class="ph-bold ph-shield-check"></i><span><b>Garantia de 30 dias</b>Contra defeito de fabricação</span></div>
-        <div><i class="ph-bold ph-lock-key"></i><span><b>Compra segura</b>Pagamento protegido</span></div>
-        <div><i class="ph-bold ph-arrows-counter-clockwise"></i><span><b>Troca facilitada</b>7 dias para devolver, conforme o CDC</span></div>
-        <div><i class="ph-bold ph-truck"></i><span><b>Frete grátis</b>Para todo o Brasil</span></div>
-      </div>
     </div>
   </div>
 </div>
@@ -1156,14 +1212,15 @@ i.ph-lightning::before{background:linear-gradient(115deg,#FFC93C 0%,#FFC93C 34%,
   <div class="wrap final final-card">
     <img src="img/g12.webp" srcset="img/m/g12.webp 640w, img/g12.webp 1000w" sizes="(max-width:767px) 92vw, 560px" width="1000" height="876" alt="Compressor com garras e todos os acessórios" loading="lazy" class="rv">
     <div class="rv">
-      <div class="final-logo"><span class="gp gp--row gp--white" role="img" aria-label="Great Power, Portable Compressor"><svg class="gp-mark " viewBox="0 0 443 260" aria-hidden="true"><g fill="currentColor"><polygon points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(120 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/><polygon transform="translate(240 0)" points="0,0 73,0 203,130 73,260 0,260 130,130"/></g></svg><span class="gp-word"><b>GREAT POWER</b><small>PORTABLE COMPRESSOR</small></span></span></div>
+      
       <span class="eyebrow bf-eb"><i class="ph-fill ph-lightning"></i>Black Friday RC Ferramentas</span>
       <h2>Na próxima vez, você resolve sozinho.</h2>
       <p>Compressor, auxiliar de partida, power bank e lanterna. Em estoque e com garantia.</p>
       <div class="old">De R$ 600,00 <span class="off">-79%</span></div>
       <div class="price">R$ 127,90</div>
-      <div class="fg-badge">FRETE GRÁTIS</div>
+      <div class="pb-row"><span class="fg-badge">FRETE GRÁTIS</span><span class="save">Você economiza R$ 472,10</span></div>
       <a class="btn" href="https://seguro.lojarcoficialferramentas.com/checkout/Z-05HBC12AEU2637857" data-btn="comprar-final" data-checkout>Comprar agora</a>
+      <ul class="final-trust"><li><i class="ph-bold ph-shield-check"></i>Garantia de 30 dias</li><li><i class="ph-bold ph-truck"></i>Frete grátis</li><li><i class="ph-bold ph-storefront"></i>Loja física</li></ul>
     </div>
   </div>
 </section>
