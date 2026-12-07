@@ -969,33 +969,6 @@ i.ph-lightning::before{background:linear-gradient(115deg,#FFC93C 0%,#FFC93C 34%,
   .vid-play{width:72px;height:72px}
   .vid-l{padding:0 20px}
 }
-/* avaliações com fotos */
-.rva-top{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:20px;align-items:stretch;margin-bottom:18px}
-.rva-top .rv-sum{margin:0;max-width:none}
-.rva-fotos-w{background:#fff;border:1px solid #ECECEC;border-radius:16px;padding:18px 20px;box-shadow:var(--lift);min-width:0}
-.rva-h{display:block;font-size:15px;margin-bottom:12px}
-.rva-fotos{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
-.rva-fotos::-webkit-scrollbar{display:none}
-.rva-ft{flex:0 0 auto;width:88px;height:88px;border-radius:12px;overflow:hidden;border:0;padding:0;background:#EEE;cursor:zoom-in;scroll-snap-align:start;position:relative}
-.rva-ft img,.rva-th img{width:100%;height:100%;object-fit:cover;display:block}
-.rva-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.rva-chip{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid #DADADA;background:#fff;color:var(--txt);font:600 14px/1 inherit;cursor:pointer;transition:background-color .25s,border-color .25s,color .25s}
-.rva-chip span{color:var(--txt-2);font-weight:500}
-.rva-chip[aria-pressed="true"]{border-color:var(--acc);color:var(--acc);background:#FFF1F1}
-.rva-chip[aria-pressed="true"] span{color:var(--acc)}
-.rva-meta{font-size:13px;color:var(--txt-2);margin-top:2px}
-.rva-ths{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
-.rva-th{width:72px;height:72px;border-radius:10px;overflow:hidden;border:0;padding:0;background:#EEE;cursor:zoom-in;position:relative}
-.rva-th em{position:absolute;inset:0;display:grid;place-items:center;background:rgba(17,17,17,.55);color:#fff;font:700 16px/1 inherit;font-style:normal}
-.rva-av{width:44px;height:44px;border-radius:50%;background:#FFE3E4;color:var(--acc);display:grid;place-items:center;font-weight:800;font-size:17px;flex:0 0 auto}
-.rva-empty{padding:28px;text-align:center;color:var(--txt-2)}
-.lb2-f{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px}
-.lb2-f img{max-height:76dvh}
-.lb2-f figcaption{color:#fff;font-size:14px;max-width:min(92vw,680px);text-align:center;line-height:1.5;opacity:.9}
-@media (max-width:767px){
-  .rva-top{grid-template-columns:1fr}
-  .rva-ft{width:76px;height:76px}
-}
 @media (prefers-reduced-motion:reduce){.vid-play,.vid-snd{transition:none}}
 </style>
 <!-- UTMify: pixel -->
@@ -1272,43 +1245,6 @@ i.ph-lightning::before{background:linear-gradient(115deg,#FFC93C 0%,#FFC93C 34%,
   </div>
 </section>
 
-<!-- AVALIAÇÕES: preencher a lista em #avaliacoes-dados. Com a lista vazia, a seção não aparece. -->
-<section class="bg-g" id="avaliacoes" hidden>
-  <div class="wrap">
-    <div class="sec-head rv">
-      <span class="eyebrow"><span class="chev"></span>Quem já usa</span>
-      <h2>Quem comprou, aprovou.</h2>
-    </div>
-    <div class="rva-top">
-      <div class="rv-sum rva-sum">
-        <div class="rv-score"><b id="rva-media">5.0</b><div><div class="rv-stars big" id="rva-estrelas" aria-hidden="true"></div><span id="rva-total"></span></div></div>
-        <div class="rv-bars" id="rva-barras"></div>
-      </div>
-      <div class="rva-fotos-w" id="rva-fotos-w">
-        <b class="rva-h">Fotos dos clientes</b>
-        <div class="rva-fotos" id="rva-fotos"></div>
-      </div>
-    </div>
-    <div class="rva-chips" role="group" aria-label="Filtrar avaliações">
-      <button type="button" class="rva-chip" aria-pressed="true" data-f="todas" data-btn="avaliacoes-todas">Todas <span></span></button>
-      <button type="button" class="rva-chip" aria-pressed="false" data-f="fotos" data-btn="avaliacoes-com-fotos">Com fotos <span></span></button>
-      <button type="button" class="rva-chip" aria-pressed="false" data-f="5" data-btn="avaliacoes-5-estrelas">5 estrelas <span></span></button>
-    </div>
-    <div class="rv-car"><div class="rv-grid" id="rv-track" tabindex="0" aria-label="Avaliações de clientes, arraste para o lado"></div></div>
-    <div class="rv-ctrl"><button type="button" class="rv-nav" id="rv-prev" aria-label="Avaliações anteriores" data-btn="avaliacoes-anterior"><i class="ph-bold ph-caret-left"></i></button><button type="button" class="rv-nav" id="rv-next" aria-label="Próximas avaliações" data-btn="avaliacoes-proxima"><i class="ph-bold ph-caret-right"></i></button></div>
-  </div>
-</section>
-<!-- Modelo de cada item: {"nome":"Primeiro nome e inicial","nota":5,"data":"mês e ano","texto":"comentário real do cliente","fotos":["img/av/arquivo.webp"]} -->
-<script type="application/json" id="avaliacoes-dados">[]</script>
-
-<div class="lb" id="lb2" role="dialog" aria-modal="true" aria-label="Foto do cliente ampliada" aria-hidden="true">
-  <button type="button" class="x" aria-label="Fechar"><i class="ph-bold ph-x"></i></button>
-  <button type="button" class="lp" aria-label="Foto anterior"><i class="ph-bold ph-caret-left"></i></button>
-  <figure class="lb2-f"><img alt="" id="lb2img"><figcaption id="lb2cap"></figcaption></figure>
-  <button type="button" class="ln" aria-label="Próxima foto"><i class="ph-bold ph-caret-right"></i></button>
-  <span class="lc" id="lb2c"></span>
-</div>
-
 <!-- CTA FINAL -->
 <section class="hot">
   <div class="wrap final final-card">
@@ -1520,71 +1456,6 @@ i.ph-lightning::before{background:linear-gradient(115deg,#FFC93C 0%,#FFC93C 34%,
     new IntersectionObserver(([e])=>{vis=e.isIntersecting;
       if(vis&&!calmo&&!pausadoPeloUsuario)tocar();else if(!vis&&!v.paused)v.pause();},{threshold:.5}).observe(v);
   }
-})();
-
-// avaliações: lê a lista, monta resumo, fotos dos clientes, filtros, cards e a foto ampliada
-(function(){
-  const sec=document.getElementById('avaliacoes'),el=document.getElementById('avaliacoes-dados');if(!sec||!el)return;
-  let L=[];try{L=JSON.parse(el.textContent)||[];}catch(e){L=[];}
-  if(!L.length)return;
-  sec.hidden=false;
-  const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-  const est=n=>'&#9733;'.repeat(n)+'<span style="opacity:.25">'+'&#9733;'.repeat(5-n)+'</span>';
-  L=L.map(r=>({...r,nota:Math.max(1,Math.min(5,Math.round(+r.nota||5))),fotos:Array.isArray(r.fotos)?r.fotos:[]}));
-  // resumo
-  const tot=L.length,media=L.reduce((a,r)=>a+r.nota,0)/tot;
-  document.getElementById('rva-media').textContent=media.toFixed(1);
-  document.getElementById('rva-estrelas').innerHTML=est(Math.round(media));
-  document.getElementById('rva-total').textContent=tot+(tot===1?' avaliação':' avaliações');
-  document.getElementById('rva-barras').innerHTML=[5,4,3,2,1].map(n=>{const c=L.filter(r=>r.nota===n).length;
-    return '<div><span>'+n+' &#9733;</span><i><em style="width:'+(c/tot*100)+'%"></em></i><span>'+c+'</span></div>';}).join('');
-  // todas as fotos numa lista só, para passar de uma para outra
-  const F=[];L.forEach((r,ri)=>r.fotos.forEach((src,fi)=>F.push({src,ri,fi})));
-  const fw=document.getElementById('rva-fotos-w'),fx=document.getElementById('rva-fotos');
-  if(!F.length)fw.hidden=true;
-  else fx.innerHTML=F.map((f,i)=>'<button type="button" class="rva-ft" data-i="'+i+'" aria-label="Ampliar foto de '+esc(L[f.ri].nome)+'"><img src="'+esc(f.src)+'" alt="" width="88" height="88" loading="lazy"></button>').join('');
-  // filtros
-  const chips=[...sec.querySelectorAll('.rva-chip')];
-  const filtros={todas:()=>true,fotos:r=>r.fotos.length>0,'5':r=>r.nota===5};
-  chips.forEach(c=>{const n=L.filter(filtros[c.dataset.f]).length;c.querySelector('span').textContent='('+n+')';if(!n&&c.dataset.f!=='todas')c.hidden=true;});
-  const t=document.getElementById('rv-track');
-  function cards(f){
-    const idx=L.map((r,i)=>i).filter(i=>filtros[f](L[i]));
-    t.innerHTML=idx.map(ri=>{const r=L[ri];
-      const base=F.findIndex(x=>x.ri===ri),mx=3;
-      const th=r.fotos.slice(0,mx).map((src,fi)=>'<button type="button" class="rva-th" data-i="'+(base+fi)+'" aria-label="Ampliar foto '+(fi+1)+' de '+esc(r.nome)+'"><img src="'+esc(src)+'" alt="" width="72" height="72" loading="lazy">'+(fi===mx-1&&r.fotos.length>mx?'<em>+'+(r.fotos.length-mx)+'</em>':'')+'</button>').join('');
-      return '<article class="rv-card"><div class="rv-top"><span class="rva-av" aria-hidden="true">'+esc((r.nome||'?').trim().charAt(0).toUpperCase())+'</span><div><b>'+esc(r.nome)+'</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span>'+(r.data?'<div class="rva-meta">'+esc(r.data)+'</div>':'')+'</div></div>'+
-        '<div class="rv-stars" role="img" aria-label="'+r.nota+' de 5 estrelas">'+est(r.nota)+'</div>'+
-        (th?'<div class="rva-ths">'+th+'</div>':'')+
-        (r.texto?'<p>'+esc(r.texto)+'</p>':'')+'</article>';}).join('');
-    t.scrollTo({left:0});t.dispatchEvent(new Event('scroll'));
-  }
-  cards('todas');
-  chips.forEach(c=>c.addEventListener('click',()=>{chips.forEach(x=>x.setAttribute('aria-pressed',x===c));cards(c.dataset.f);}));
-  // carrossel
-  const pv=document.getElementById('rv-prev'),nx=document.getElementById('rv-next');
-  const step=()=>{const c=t.firstElementChild;return c?c.getBoundingClientRect().width+16:t.clientWidth;};
-  const per=()=>Math.max(1,Math.round(t.clientWidth/step()));
-  const upd=()=>{pv.disabled=t.scrollLeft<12;nx.disabled=t.scrollLeft+t.clientWidth>=t.scrollWidth-4;};
-  pv.onclick=()=>t.scrollBy({left:-step()*per(),behavior:'smooth'});nx.onclick=()=>t.scrollBy({left:step()*per(),behavior:'smooth'});
-  t.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();nx.click();}if(e.key==='ArrowLeft'){e.preventDefault();pv.click();}});
-  let k;t.addEventListener('scroll',()=>{clearTimeout(k);k=setTimeout(upd,60)},{passive:true});addEventListener('resize',upd);upd();
-  // foto ampliada: foto em cima, comentário embaixo, passa entre todas as fotos dos clientes
-  const lb=document.getElementById('lb2'),im=document.getElementById('lb2img'),cap=document.getElementById('lb2cap'),cnt=document.getElementById('lb2c');
-  let cur=0,last=null;
-  const show=i=>{cur=(i+F.length)%F.length;const f=F[cur],r=L[f.ri];im.src=f.src;im.alt='Foto enviada por '+(r.nome||'cliente');
-    cap.innerHTML='<b>'+esc(r.nome)+'</b> <span style="color:#FACC15">'+'&#9733;'.repeat(r.nota)+'</span>'+(r.texto?'<br>'+esc(r.texto):'');cnt.textContent=(cur+1)+' / '+F.length;
-    lb.querySelector('.lp').hidden=lb.querySelector('.ln').hidden=F.length<2;};
-  const open=i=>{last=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';lb.querySelector('.x').focus();dataLayer.push({event:'avaliacao_foto',foto:i+1});};
-  const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus();};
-  sec.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(+b.dataset.i);});
-  lb.querySelector('.x').onclick=close;lb.querySelector('.lp').onclick=()=>show(cur-1);lb.querySelector('.ln').onclick=()=>show(cur+1);
-  lb.addEventListener('click',e=>{if(e.target===lb)close();});
-  document.addEventListener('keydown',e=>{if(!lb.classList.contains('open'))return;
-    if(e.key==='Escape')close();if(e.key==='ArrowRight')show(cur+1);if(e.key==='ArrowLeft')show(cur-1);
-    if(e.key==='Tab'){const f=[...lb.querySelectorAll('button:not([hidden])')];const j=f.indexOf(document.activeElement);e.preventDefault();f[(j+(e.shiftKey?-1:1)+f.length)%f.length].focus();}});
-  let sx=null;im.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
-  im.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(cur+(d<0?1:-1));sx=null;});
 })();
 </script>
 <!-- UTMify: UTMs até o checkout -->
