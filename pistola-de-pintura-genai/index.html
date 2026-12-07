@@ -972,8 +972,23 @@ i.ph-lightning::before{background:linear-gradient(115deg,#FFC93C 0%,#FFC93C 34%,
 /* avaliações com fotos */
 #avaliacoes .sec-head,#avaliacoes .sec-head h2{max-width:none}
 #avaliacoes .sec-head h2{white-space:nowrap;font-size:min(clamp(30px,4vw,50px),6.4vw)}
-.rva-top{display:grid;grid-template-columns:minmax(0,420px) 1fr;gap:20px;align-items:stretch;margin-bottom:18px}
-.rva-top .rv-sum{margin:0;max-width:none}
+.rva-top{display:block;margin-bottom:18px}
+.rva-top .rv-sum{margin:0;max-width:560px}
+/* card: nome e estrelas à esquerda, foto do produto no canto direito, comentário embaixo */
+.rva-card{display:grid;grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "est" "txt";column-gap:16px;align-content:start}
+.rva-card.tem-foto{grid-template-columns:minmax(0,1fr) 112px;grid-template-rows:auto 1fr auto;grid-template-areas:"top foto" "est foto" "txt txt"}
+.rva-card .rv-top{grid-area:top;margin-bottom:10px;align-self:start}
+.rva-card .rv-stars{grid-area:est;align-self:start}
+.rva-card p{grid-area:txt;margin-top:16px}
+.rva-foto{grid-area:foto;width:112px;height:112px;object-fit:cover;border-radius:12px;display:block;background:#F2F2F2;box-shadow:0 0 0 1px #ECECEC}
+/* celular: nome em cima na largura toda; estrelas e comentário à esquerda, foto à direita */
+@media (max-width:600px){
+  .rv-grid .rva-card{flex-basis:88%;padding:18px}
+  .rva-card.tem-foto{grid-template-columns:minmax(0,1fr) 84px;grid-template-rows:auto auto 1fr;grid-template-areas:"top top" "est foto" "txt foto";column-gap:14px}
+  .rva-card .rv-top{margin-bottom:12px}
+  .rva-foto{width:84px;height:84px;border-radius:10px;align-self:start}
+  .rva-card p{margin-top:8px;font-size:15px}
+}
 .rva-fotos-w{background:#fff;border:1px solid #ECECEC;border-radius:16px;padding:18px 20px;box-shadow:var(--lift);min-width:0}
 .rva-h{display:block;font-size:15px;margin-bottom:12px}
 .rva-fotos{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x mandatory;overscroll-behavior-x:contain}
@@ -1312,8 +1327,28 @@ img.rva-av{object-fit:cover;display:block;box-shadow:0 0 0 2px #fff,0 0 0 3px #E
   </div>
 </section>
 
+<!-- LOJA -->
+<section class="bg-g" id="loja">
+  <div class="wrap store">
+    <img class="store-img rv" src="../img/rc-fachada.webp" srcset="../img/m/rc-fachada.webp 640w, ../img/rc-fachada.webp 1535w" sizes="(max-width:767px) 92vw, 560px" width="1535" height="1024" alt="Fachada da loja RC Ferramentas" loading="lazy">
+    <div class="store-t rv">
+
+      <h2>Compre de uma loja de verdade.</h2>
+      <p>A RC Ferramentas tem loja física com ferramentas elétricas, ferramentas manuais, equipamentos de proteção e acessórios. A sua pistola sai do nosso estoque.</p>
+      <ul class="store-l">
+        <li><i class="ph-bold ph-storefront"></i>Loja física</li>
+        <li><i class="ph-bold ph-package"></i>Produto em estoque</li>
+        <li><i class="ph-bold ph-shield-check"></i>Garantia de 30 dias</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+
+</main>
+
 <!-- AVALIAÇÕES: preencher a lista em #avaliacoes-dados. Com a lista vazia, a seção não aparece. -->
-<section class="bg-g" id="avaliacoes" hidden>
+<section class="bg-w" id="avaliacoes" hidden>
   <div class="wrap">
     <div class="sec-head rv">
       <span class="eyebrow"><span class="chev"></span>Quem já usa</span>
@@ -1323,10 +1358,6 @@ img.rva-av{object-fit:cover;display:block;box-shadow:0 0 0 2px #fff,0 0 0 3px #E
       <div class="rv-sum rva-sum">
         <div class="rv-score"><b id="rva-media">5.0</b><div><div class="rv-stars big" id="rva-estrelas" aria-hidden="true"></div><span id="rva-total"></span></div></div>
         <div class="rv-bars" id="rva-barras"></div>
-      </div>
-      <div class="rva-fotos-w" id="rva-fotos-w">
-        <b class="rva-h">Fotos dos clientes</b>
-        <div class="rva-fotos" id="rva-fotos"></div>
       </div>
     </div>
     <div class="rv-car"><div class="rv-grid" id="rv-track" tabindex="0" aria-label="Avaliações de clientes, arraste para o lado"></div></div>
@@ -1354,26 +1385,6 @@ img.rva-av{object-fit:cover;display:block;box-shadow:0 0 0 2px #fff,0 0 0 3px #E
   <button type="button" class="ln" aria-label="Próxima foto"><i class="ph-bold ph-caret-right"></i></button>
   <span class="lc" id="lb2c"></span>
 </div>
-
-<!-- LOJA -->
-<section class="bg-w" id="loja">
-  <div class="wrap store">
-    <img class="store-img rv" src="../img/rc-fachada.webp" srcset="../img/m/rc-fachada.webp 640w, ../img/rc-fachada.webp 1535w" sizes="(max-width:767px) 92vw, 560px" width="1535" height="1024" alt="Fachada da loja RC Ferramentas" loading="lazy">
-    <div class="store-t rv">
-
-      <h2>Compre de uma loja de verdade.</h2>
-      <p>A RC Ferramentas tem loja física com ferramentas elétricas, ferramentas manuais, equipamentos de proteção e acessórios. A sua pistola sai do nosso estoque.</p>
-      <ul class="store-l">
-        <li><i class="ph-bold ph-storefront"></i>Loja física</li>
-        <li><i class="ph-bold ph-package"></i>Produto em estoque</li>
-        <li><i class="ph-bold ph-shield-check"></i>Garantia de 30 dias</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-
-</main>
 
 <footer>
   <div class="wrap">
@@ -1551,9 +1562,6 @@ img.rva-av{object-fit:cover;display:block;box-shadow:0 0 0 2px #fff,0 0 0 3px #E
     return '<div><span>'+n+' &#9733;</span><i><em style="width:'+(c/tot*100)+'%"></em></i><span>'+c+'</span></div>';}).join('');
   // todas as fotos numa lista só, para passar de uma para outra
   const F=[];L.forEach((r,ri)=>r.fotos.forEach((src,fi)=>F.push({src,ri,fi})));
-  const fw=document.getElementById('rva-fotos-w'),fx=document.getElementById('rva-fotos');
-  if(!F.length)fw.hidden=true;
-  else fx.innerHTML=F.map((f,i)=>'<button type="button" class="rva-ft" data-i="'+i+'" aria-label="Ampliar foto de '+esc(L[f.ri].nome)+'"><img src="'+esc(f.src)+'" alt="" width="88" height="88" loading="lazy"></button>').join('');
   // filtros
   const chips=[...sec.querySelectorAll('.rva-chip')];
   const filtros={todas:()=>true,fotos:r=>r.fotos.length>0,'5':r=>r.nota===5};
@@ -1562,11 +1570,9 @@ img.rva-av{object-fit:cover;display:block;box-shadow:0 0 0 2px #fff,0 0 0 3px #E
   function cards(f){
     const idx=L.map((r,i)=>i).filter(i=>filtros[f](L[i]));
     t.innerHTML=idx.map(ri=>{const r=L[ri];
-      const base=F.findIndex(x=>x.ri===ri),mx=3;
-      const th=r.fotos.slice(0,mx).map((src,fi)=>'<button type="button" class="rva-th" data-i="'+(base+fi)+'" aria-label="Ampliar foto '+(fi+1)+' de '+esc(r.nome)+'"><img src="'+esc(src)+'" alt="" width="72" height="72" loading="lazy">'+(fi===mx-1&&r.fotos.length>mx?'<em>+'+(r.fotos.length-mx)+'</em>':'')+'</button>').join('');
-      return '<article class="rv-card"><div class="rv-top">'+(r.avatar?'<img class="rva-av" src="'+esc(r.avatar)+'" alt="" width="44" height="44" loading="lazy">':'<span class="rva-av" aria-hidden="true">'+esc((r.nome||'?').trim().charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(r.nome)+'</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span>'+(r.data?'<div class="rva-meta">'+esc(r.data)+'</div>':'')+'</div></div>'+
+      const foto=r.fotos[0]?'<img class="rva-foto" src="'+esc(r.fotos[0])+'" alt="Foto do produto enviada por '+esc(r.nome)+'" width="112" height="112" loading="lazy">':'';
+      return '<article class="rv-card rva-card'+(foto?' tem-foto':'')+'">'+foto+'<div class="rv-top">'+(r.avatar?'<img class="rva-av" src="'+esc(r.avatar)+'" alt="" width="44" height="44" loading="lazy">':'<span class="rva-av" aria-hidden="true">'+esc((r.nome||'?').trim().charAt(0).toUpperCase())+'</span>')+'<div><b>'+esc(r.nome)+'</b><span class="vb"><i class="ph-fill ph-seal-check"></i>Compra verificada</span>'+(r.data?'<div class="rva-meta">'+esc(r.data)+'</div>':'')+'</div></div>'+
         '<div class="rv-stars" role="img" aria-label="'+r.nota+' de 5 estrelas">'+est(r.nota)+'</div>'+
-        (th?'<div class="rva-ths">'+th+'</div>':'')+
         (r.texto?'<p>'+esc(r.texto)+'</p>':'')+'</article>';}).join('');
     t.scrollTo({left:0});t.dispatchEvent(new Event('scroll'));
   }
