@@ -1518,15 +1518,16 @@ img.rva-av{object-fit:cover;display:block;box-shadow:0 0 0 2px #fff,0 0 0 3px #E
   const tocar=()=>{carregar();const p=v.play();if(p&&p.catch)p.catch(()=>{});};
   v.addEventListener('play',()=>fr.classList.add('playing'));
   v.addEventListener('pause',()=>fr.classList.remove('playing'));
-  pl.addEventListener('click',()=>{pausadoPeloUsuario=false;tocar();dataLayer.push({event:'video_play'});});
-  v.addEventListener('click',()=>{if(v.paused){pausadoPeloUsuario=false;tocar();}else{pausadoPeloUsuario=true;v.pause();}});
+  // só toca quando a pessoa clica no play; nesse clique já liga o som
+  const somLigado=()=>{v.muted=false;sn.setAttribute('aria-pressed','true');sn.setAttribute('aria-label','Desativar som');sn.querySelector('span').textContent='Som ligado';};
+  pl.addEventListener('click',()=>{somLigado();tocar();dataLayer.push({event:'video_play'});});
+  v.addEventListener('click',()=>{if(v.paused){tocar();}else{v.pause();}});
   sn.addEventListener('click',e=>{e.stopPropagation();v.muted=!v.muted;sn.setAttribute('aria-pressed',!v.muted);
     sn.setAttribute('aria-label',v.muted?'Ativar som':'Desativar som');sn.querySelector('span').textContent=v.muted?'Ativar som':'Som ligado';
     if(!v.muted&&v.paused)tocar();});
   if('IntersectionObserver' in window){
     new IntersectionObserver(([e])=>{if(e.isIntersecting)carregar();},{rootMargin:'400px 0px'}).observe(v);
-    new IntersectionObserver(([e])=>{vis=e.isIntersecting;
-      if(vis&&!calmo&&!pausadoPeloUsuario)tocar();else if(!vis&&!v.paused)v.pause();},{threshold:.5}).observe(v);
+    new IntersectionObserver(([e])=>{if(!e.isIntersecting&&!v.paused)v.pause();},{threshold:.5}).observe(v);
   }
 })();
 
