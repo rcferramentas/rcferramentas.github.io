@@ -441,7 +441,7 @@ footer a{color:var(--txt)}
 .zoom-btn i{font-size:18px;color:var(--acc)}
 .counter{position:absolute;left:12px;bottom:12px;background:rgba(34,34,34,.72);color:#fff;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;z-index:2;font-variant-numeric:tabular-nums}
 .slides img{cursor:zoom-in}
-.lb{position:fixed;inset:0;z-index:100;background:rgba(17,17,17,.94);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
+.lb{overscroll-behavior:contain;position:fixed;inset:0;z-index:100;background:rgba(17,17,17,.94);display:flex;align-items:center;justify-content:center;opacity:0;visibility:hidden;transition:opacity .35s var(--ease),visibility .35s}
 .lb.open{opacity:1;visibility:visible}
 .lb img{max-width:min(92vw,1100px);max-height:84dvh;width:auto;height:auto;object-fit:contain;border-radius:8px;background:#fff;user-select:none;-webkit-user-drag:none;transition:transform .35s var(--ease),opacity .25s}
 .lb .x,.lb .lp,.lb .ln{position:absolute;width:52px;height:52px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;font-size:26px;display:grid;place-items:center;cursor:pointer;transition:background-color .4s var(--ease)}
@@ -1431,6 +1431,14 @@ img.rva-av{object-fit:cover;display:block;box-shadow:0 0 0 2px #fff,0 0 0 3px #E
 </div>
 
 <script>
+// trava a rolagem da página enquanto uma janela está aberta (funciona no iPhone e no computador)
+(function(){let n=0,y=0;const h=document.documentElement,b=document.body;
+  window.__lockScroll=function(){if(n++)return;y=window.scrollY;h.style.scrollBehavior='auto';h.style.overflow='hidden';
+    Object.assign(b.style,{position:'fixed',top:-y+'px',left:'0',right:'0',width:'100%'});};
+  window.__unlockScroll=function(){if(!n||--n)return;h.style.overflow='';
+    Object.assign(b.style,{position:'',top:'',left:'',right:'',width:''});window.scrollTo(0,y);h.style.scrollBehavior='';};})();
+</script>
+<script>
 // galeria: miniaturas, pontos, setas, contador, arraste e tela cheia
 (function(){
   const sl=document.getElementById('slides');
@@ -1464,8 +1472,8 @@ img.rva-av{object-fit:cover;display:block;box-shadow:0 0 0 2px #fff,0 0 0 3px #E
   const lb=document.getElementById('lb'),li=document.getElementById('lbimg'),lc=document.getElementById('lbc');
   let li_i=0,lastFocus=null;
   const show=i=>{li_i=(i+N)%N;const im=imgs[li_i];li.src=im.getAttribute('src');li.alt=im.alt;lc.textContent=(li_i+1)+' / '+N;};
-  function openLb(i){lastFocus=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';lb.querySelector('.x').focus();dataLayer.push({event:'galeria_ampliar',foto:i+1});}
-  function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';go(li_i);if(lastFocus)lastFocus.focus();}
+  function openLb(i){lastFocus=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');__lockScroll();lb.querySelector('.x').focus();dataLayer.push({event:'galeria_ampliar',foto:i+1});}
+  function closeLb(){lb.classList.remove('open');lb.setAttribute('aria-hidden','true');__unlockScroll();go(li_i);if(lastFocus)lastFocus.focus();}
   lb.querySelector('.x').onclick=closeLb;
   lb.querySelector('.lp').onclick=()=>show(li_i-1);
   lb.querySelector('.ln').onclick=()=>show(li_i+1);
@@ -1487,8 +1495,8 @@ img.rva-av{object-fit:cover;display:block;box-shadow:0 0 0 2px #fff,0 0 0 3px #E
   const qs=document.getElementById('qs'),ql=document.getElementById('qs-l'),op=document.getElementById('mq-open');let more=false;
   const list=()=>{const max=more?10:6;let h='';for(let i=1;i<=max;i++)h+='<button type="button" data-n="'+i+'"'+(i===n?' aria-current="true"':'')+'>'+i+(i===1?' unidade':' unidades')+'</button>';
     if(!more)h+='<button type="button" data-more>Mais de 6 unidades</button>';ql.innerHTML=h;};
-  const openQ=()=>{more=n>6;list();qs.classList.add('open');qs.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';setTimeout(()=>(ql.querySelector('[aria-current]')||ql.firstChild).focus(),60);};
-  const closeQ=()=>{qs.classList.remove('open');qs.setAttribute('aria-hidden','true');document.body.style.overflow='';op.focus();};
+  const openQ=()=>{more=n>6;list();qs.classList.add('open');qs.setAttribute('aria-hidden','false');__lockScroll();setTimeout(()=>(ql.querySelector('[aria-current]')||ql.firstChild).focus(),60);};
+  const closeQ=()=>{qs.classList.remove('open');qs.setAttribute('aria-hidden','true');__unlockScroll();op.focus();};
   op.onclick=openQ;
   qs.addEventListener('click',e=>{if(e.target.closest('[data-qs-close]'))return closeQ();const m=e.target.closest('[data-more]');if(m){more=true;list();ql.querySelector('[data-n="7"]').focus();return;}
     const b=e.target.closest('[data-n]');if(b){setN(+b.dataset.n);closeQ();}});
@@ -1609,8 +1617,8 @@ img.rva-av{object-fit:cover;display:block;box-shadow:0 0 0 2px #fff,0 0 0 3px #E
   const show=i=>{cur=(i+F.length)%F.length;const f=F[cur],r=L[f.ri];im.src=f.src;im.alt='Foto enviada por '+(r.nome||'cliente');
     cap.innerHTML='<b>'+esc(r.nome)+'</b> <span style="color:#FACC15">'+'&#9733;'.repeat(r.nota)+'</span>'+(r.texto?'<br>'+esc(r.texto):'');cnt.textContent=(cur+1)+' / '+F.length;
     lb.querySelector('.lp').hidden=lb.querySelector('.ln').hidden=F.length<2;};
-  const open=i=>{last=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';lb.querySelector('.x').focus();dataLayer.push({event:'avaliacao_foto',foto:i+1});};
-  const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');document.body.style.overflow='';if(last)last.focus();};
+  const open=i=>{last=document.activeElement;show(i);lb.classList.add('open');lb.setAttribute('aria-hidden','false');__lockScroll();lb.querySelector('.x').focus();dataLayer.push({event:'avaliacao_foto',foto:i+1});};
+  const close=()=>{lb.classList.remove('open');lb.setAttribute('aria-hidden','true');__unlockScroll();if(last)last.focus();};
   sec.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)open(+b.dataset.i);});
   lb.querySelector('.x').onclick=close;lb.querySelector('.lp').onclick=()=>show(cur-1);lb.querySelector('.ln').onclick=()=>show(cur+1);
   lb.addEventListener('click',e=>{if(e.target===lb)close();});
