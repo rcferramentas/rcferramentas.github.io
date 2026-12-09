@@ -102,12 +102,12 @@
 .sx-hero b{font-family:var(--head);font-stretch:112%;font-weight:800;font-size:clamp(30px,3.3vw,42px);line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .sx-u{font-size:14px;font-weight:700;opacity:.85}
 .sx-l{width:100%;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.2);font-size:13px;font-weight:600;line-height:1.25}
-.sx-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
-.sx-list>div{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;padding:14px;border-radius:14px;background:#F6F9FA;border:1px solid #E6EEF1}
+.sx-list{list-style:none;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0}
+.sx-list>li{display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center;padding:14px;border-radius:14px;background:#F6F9FA;border:1px solid #E6EEF1}
 .sx-ic{grid-row:span 2;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:#fff;box-shadow:inset 0 0 0 1px #D7E8EE,0 4px 10px -6px rgba(10,115,145,.45)}
 .sx-ic svg,.sx-foot svg{width:21px;height:21px;fill:none;stroke:#0A7391;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.sx-list dt{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B7378;align-self:end}
-.sx-list dd{margin:2px 0 0;font-size:15px;font-weight:700;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums;align-self:start}
+.sx-list .sx-t{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6B7378;align-self:end}
+.sx-list .sx-v{display:block;margin:2px 0 0;font-size:15px;font-weight:700;line-height:1.3;color:var(--ink);font-variant-numeric:tabular-nums;align-self:start}
 .sx-box{border-radius:20px;overflow:hidden;background:#fff;border:1px solid #E3ECEF;box-shadow:0 1px 2px rgba(20,20,20,.04),0 24px 48px -28px rgba(8,96,122,.45)}
 .sx-img{position:relative;background:radial-gradient(80% 70% at 50% 40%,#fff 0%,#EEF6F9 100%);border-bottom:1px solid #E3ECEF}
 .sx-img img{display:block;width:100%;height:auto;aspect-ratio:1000/988;object-fit:contain;mix-blend-mode:multiply}
@@ -128,7 +128,7 @@
   .sx-hero small{font-size:10px}
   .sx-l{font-size:11.5px;margin-top:8px;padding-top:8px}
   .sx-list{grid-template-columns:1fr;gap:8px}
-  .sx-list>div{padding:12px}
+  .sx-list>li{padding:12px}
   .sx-in{padding:18px 16px 16px}
   .sx-in h3{font-size:21px}
   .sx-in li{font-size:14.5px}
@@ -1502,16 +1502,16 @@ html{scrollbar-color:#0A7391 #E8F0F3}
         <li><small>até</small><b>3200</b><span class="sx-u">rpm</span><span class="sx-l">Chave de impacto</span></li>
         <li><small>até</small><b>7000</b><span class="sx-u">rpm</span><span class="sx-l">Esmerilhadeira angular</span></li>
       </ul>
-      <dl class="sx-list">
-        <div><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg></span><dt>Marca</dt><dd>SOARFLY</dd></div>
-        <div><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span><dt>Motor</dt><dd>Sem escovas nas três ferramentas</dd></div>
-        <div><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="17" height="10" rx="2"/><path d="M21.5 10.5v3M11.5 9l-2 3h3.5l-2 3"/></svg></span><dt>Baterias</dt><dd>2 de 48V, íons de lítio, intercambiáveis</dd></div>
-        <div><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5a8.5 8.5 0 1 1 17 0"/><path d="M12 17.5l4.2-5.2"/><circle cx="12" cy="17.5" r="1.3"/></svg></span><dt>Furadeira</dt><dd>2 velocidades mecânicas</dd></div>
-        <div><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><rect x="9.5" y="9.5" width="5" height="5" rx=".6"/></svg></span><dt>Chave de impacto</dt><dd>Encaixe quadrado de 1/2 pol.</dd></div>
-        <div><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3v3M12 18v3"/></svg></span><dt>Diâmetro do disco</dt><dd>115 mm (4 1/2 pol.)</dd></div>
-        <div><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5l9-4.5 9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></svg></span><dt>Embalagem</dt><dd>40 × 30 × 11 cm</dd></div>
-        <div><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9h11l2.5 11.5H4z"/><circle cx="12" cy="5.5" r="2.2"/></svg></span><dt>Peso bruto</dt><dd>6,5 kg</dd></div>
-      </dl>
+      <ul class="sx-list">
+        <li><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 12.5V4.5a1 1 0 0 1 1-1h8l8 8-9 9z"/><circle cx="8.5" cy="8.5" r="1.6"/></svg></span><span class="sx-t">Marca</span><span class="sx-v">SOARFLY</span></li>
+        <li><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5.3 5.3l2.1 2.1M16.6 16.6l2.1 2.1M5.3 18.7l2.1-2.1M16.6 7.4l2.1-2.1"/></svg></span><span class="sx-t">Motor</span><span class="sx-v">Sem escovas nas três ferramentas</span></li>
+        <li><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="7" width="17" height="10" rx="2"/><path d="M21.5 10.5v3M11.5 9l-2 3h3.5l-2 3"/></svg></span><span class="sx-t">Baterias</span><span class="sx-v">2 de 48V, íons de lítio, intercambiáveis</span></li>
+        <li><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 17.5a8.5 8.5 0 1 1 17 0"/><path d="M12 17.5l4.2-5.2"/><circle cx="12" cy="17.5" r="1.3"/></svg></span><span class="sx-t">Furadeira</span><span class="sx-v">2 velocidades mecânicas</span></li>
+        <li><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l8 4.6v9.2l-8 4.6-8-4.6V7.4z"/><rect x="9.5" y="9.5" width="5" height="5" rx=".6"/></svg></span><span class="sx-t">Chave de impacto</span><span class="sx-v">Encaixe quadrado de 1/2 pol.</span></li>
+        <li><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.2"/><path d="M12 3v3M12 18v3"/></svg></span><span class="sx-t">Diâmetro do disco</span><span class="sx-v">115 mm (4 1/2 pol.)</span></li>
+        <li><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5l9-4.5 9 4.5v9L12 21l-9-4.5z"/><path d="M3 7.5l9 4.5 9-4.5M12 12v9"/></svg></span><span class="sx-t">Embalagem</span><span class="sx-v">40 × 30 × 11 cm</span></li>
+        <li><span class="sx-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9h11l2.5 11.5H4z"/><circle cx="12" cy="5.5" r="2.2"/></svg></span><span class="sx-t">Peso bruto</span><span class="sx-v">6,5 kg</span></li>
+      </ul>
     </div>
     <div class="sx-box rv">
       <div class="sx-img">
