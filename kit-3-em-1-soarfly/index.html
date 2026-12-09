@@ -1235,6 +1235,15 @@ html.mvf-aberto .mv{visibility:hidden}
 .thumbs button:has(img[src*="g-video"])::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%230A7391'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 @media (max-width:767px){.vs-play{width:64px;height:64px;margin:-32px 0 0 -32px}.vs-cta{top:calc(50% + 44px);font-size:12.5px}.vs-tag{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.vs-tag i{animation:none}}
+/* rodapé no celular: 2 de um lado e 2 do outro */
+@media (max-width:767px){
+  .ft-perks{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:22px 12px;padding:26px 0 24px}
+  .ft-perks li{flex-direction:column;align-items:center;text-align:center;gap:9px;min-width:0}
+  .ft-t{align-items:center}
+  .ft-t b{font-size:12.5px;letter-spacing:.02em}
+  .ft-t small{font-size:11.5px;margin-top:3px}
+}
+@media (max-width:359px){.ft-perks{gap:18px 8px}.ft-ic{width:36px;height:36px;border-radius:11px}.ft-ic svg{width:20px;height:20px}.ft-t b{font-size:11px}.ft-t small{font-size:10.5px}}
 @media (min-width:768px){.store{grid-template-columns:minmax(0,440px) 1fr;gap:56px;justify-content:center}}
 @media (max-width:767px){.store-img{max-width:420px}}
 </style>
@@ -1286,7 +1295,7 @@ html.mvf-aberto .mv{visibility:hidden}
         <div class="stage">
           <div class="slides" id="slides" tabindex="0" aria-label="Galeria de fotos, arraste para o lado">
             <img src="img/g-kit.webp" srcset="img/m/g-kit.webp 640w, img/g-kit.webp 1000w" sizes="(max-width:767px) 92vw, 560px" width="1000" height="988" alt="Kit SOARFLY com furadeira, chave de impacto, esmerilhadeira, 2 baterias de 48V, carregador, discos, brocas, soquetes e maleta" fetchpriority="high">
-            <div class="vslide" id="vslide"><img src="img/g-video.webp" srcset="img/m/g-video.webp 640w, img/g-video.webp 1000w" sizes="(max-width:767px) 92vw, 560px" width="1000" height="1000" alt="Vídeo do kit: assista à demonstração das três ferramentas" loading="lazy"><button type="button" class="vs-play" id="vs-play" aria-label="Assistir ao vídeo do kit com som" data-btn="galeria-video"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button><span class="vs-tag" aria-hidden="true"><i></i>Vídeo do kit</span><span class="vs-cta" aria-hidden="true">Assistir com som</span></div>
+            <div class="vslide" id="vslide"><img src="img/g-video.webp" srcset="img/m/g-video.webp 640w, img/g-video.webp 1000w" sizes="(max-width:767px) 92vw, 560px" width="1000" height="1000" alt="Vídeo do kit: assista à demonstração das três ferramentas" loading="lazy"><button type="button" class="vs-play" id="vs-play" aria-label="Assistir ao vídeo do kit com som" data-btn="galeria-video"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></button><span class="vs-cta" aria-hidden="true">Assistir com som</span></div>
             <img src="img/g-capa.webp" srcset="img/m/g-capa.webp 640w, img/g-capa.webp 1000w" sizes="(max-width:767px) 92vw, 560px" width="1000" height="1000" alt="Kit 3 em 1 SOARFLY sobre a bancada com as três ferramentas, as baterias e os acessórios" loading="lazy">
             <img src="img/g-3em1.webp" srcset="img/m/g-3em1.webp 640w, img/g-3em1.webp 1000w" sizes="(max-width:767px) 92vw, 560px" width="1000" height="1000" alt="As três ferramentas em uso: furadeira elétrica, chave de impacto e esmerilhadeira angular" loading="lazy">
             <img src="img/g-baterias.webp" srcset="img/m/g-baterias.webp 640w, img/g-baterias.webp 1000w" sizes="(max-width:767px) 92vw, 560px" width="1000" height="1000" alt="Duas baterias SOARFLY de 48V que servem nas três ferramentas" loading="lazy">
@@ -1821,20 +1830,20 @@ html.mvf-aberto .mv{visibility:hidden}
   var mini=document.getElementById('mv-v'),big=document.getElementById('mvf-v'),bt=document.getElementById('mv-open'),
       xm=document.getElementById('mv-x'),xf=document.getElementById('mvf-x'),buy=document.getElementById('mvf-buy'),
       tb=document.getElementById('topbar'),calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,volta=null,raf=0;
-  var miniOff=false;try{miniOff=!!sessionStorage.getItem('mv-fechado');}catch(e){}
+  var miniOff=false;
   function ev(n){try{dataLayer.push(Object.assign({event:n},window.__produto||{}));}catch(e){}}
   function pos(){raf=0;var base=innerWidth<768?10:16,b=tb?tb.getBoundingClientRect().bottom:0;w.style.top=Math.max(base,b+12)+'px';}
   function onScroll(){if(!raf)raf=requestAnimationFrame(pos);}
   function mostrar(){if(w.dataset.ok)return;w.dataset.ok=1;mini.src='vid/bf-mini.mp4';w.hidden=false;pos();
     requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('on');});});
-    if(!calmo){var p=mini.play();if(p&&p.catch)p.catch(function(){});}
+    var p=mini.play();if(p&&p.catch)p.catch(function(){});
     addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);}
   function abrir(){volta=document.activeElement;ev('video_abrir');if(!big.src)big.src='vid/bf.mp4';
     f.hidden=false;document.documentElement.classList.add('mvf-aberto');if(mini.src)mini.pause();
     requestAnimationFrame(function(){f.classList.add('on');});
     big.muted=false;big.currentTime=0;var p=big.play();if(p&&p.catch)p.catch(function(){});xf.focus({preventScroll:true});}
   function fechar(){big.pause();f.classList.remove('on');document.documentElement.classList.remove('mvf-aberto');
-    setTimeout(function(){f.hidden=true;},calmo?0:300);if(!calmo&&!w.hidden&&w.dataset.ok){var p=mini.play();if(p&&p.catch)p.catch(function(){});}
+    setTimeout(function(){f.hidden=true;},calmo?0:300);if(!w.hidden&&w.dataset.ok){var p=mini.play();if(p&&p.catch)p.catch(function(){});}
     if(volta&&volta.focus)volta.focus({preventScroll:true});ev('video_fechar');}
   window.__abrirVideo=abrir;
   bt.addEventListener('click',abrir);
@@ -1844,7 +1853,7 @@ html.mvf-aberto .mv{visibility:hidden}
   addEventListener('keydown',function(e){if(f.hidden)return;if(e.key==='Escape'){e.preventDefault();fechar();}
     else if(e.key==='Tab'){var q=[big,buy,xf],i=q.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();xf.focus();}else if(!e.shiftKey&&i===q.length-1){e.preventDefault();big.focus();}}});
   xm.addEventListener('click',function(e){e.stopPropagation();mini.pause();mini.removeAttribute('src');mini.load();w.classList.remove('on');
-    setTimeout(function(){w.hidden=true;},calmo?0:450);removeEventListener('scroll',onScroll);try{sessionStorage.setItem('mv-fechado','1');}catch(e){}ev('video_fechar_mini');});
+    setTimeout(function(){w.hidden=true;},calmo?0:450);removeEventListener('scroll',onScroll);ev('video_fechar_mini');});
   function agendar(){setTimeout(function(){('requestIdleCallback' in window)?requestIdleCallback(mostrar,{timeout:2000}):mostrar();},2500);}
   if(!miniOff){if(document.readyState==='complete')agendar();else addEventListener('load',agendar);}})();
 </script>
