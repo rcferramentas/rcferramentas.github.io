@@ -1214,7 +1214,6 @@ footer.ft .ft-links a{color:#F2F4F5;font-size:16px;text-decoration:none}
 .bf-pill::before{animation:bfon 2.6s cubic-bezier(.4,0,.2,1) infinite}
 @keyframes bfon{0%{box-shadow:0 0 0 0 rgba(61,220,132,.65),0 0 6px #3DDC84;opacity:1}55%{box-shadow:0 0 0 5px rgba(61,220,132,0),0 0 6px #3DDC84;opacity:.55}100%{box-shadow:0 0 0 0 rgba(61,220,132,0),0 0 6px #3DDC84;opacity:1}}
 @media (prefers-reduced-motion:reduce){.bf-pill::before{animation:none}}
-html.mvf-aberto{overflow:hidden}
 html.mvf-aberto .mv{visibility:hidden}
 .mv-t2{display:none}@media (hover:hover) and (pointer:fine){.mv-t1{display:none}.mv-t2{display:inline}}
 .mv[hidden],.mvf[hidden]{display:none!important}
@@ -1235,6 +1234,14 @@ html.mvf-aberto .mv{visibility:hidden}
 .thumbs button:has(img[src*="g-video"])::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%230A7391'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 @media (max-width:767px){.vs-play{width:64px;height:64px;margin:-32px 0 0 -32px}.vs-cta{top:calc(50% + 44px);font-size:12.5px}.vs-tag{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.vs-tag i{animation:none}}
+/* barra de rolagem na cor do site */
+html{scrollbar-color:#0A7391 #E8F0F3}
+@supports not (scrollbar-color:auto){
+  ::-webkit-scrollbar{width:12px;height:12px}
+  ::-webkit-scrollbar-track{background:#E8F0F3}
+  ::-webkit-scrollbar-thumb{background:#0A7391;border-radius:999px;border:3px solid #E8F0F3}
+  ::-webkit-scrollbar-thumb:hover{background:#08607A}
+}
 /* rodapé no celular: 2 de um lado e 2 do outro */
 @media (max-width:767px){
   .ft-perks{grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch;gap:22px 12px;padding:26px 0 24px}
@@ -1665,8 +1672,8 @@ html.mvf-aberto .mv{visibility:hidden}
 <script>
 // trava a rolagem da página enquanto uma janela está aberta (funciona no iPhone e no computador)
 (function(){let n=0,y=0;const h=document.documentElement,b=document.body;
-  window.__lockScroll=function(){if(n++)return;y=window.scrollY;h.style.scrollBehavior='auto';h.style.overflow='hidden';
-    Object.assign(b.style,{position:'fixed',top:-y+'px',left:'0',right:'0',width:'100%'});};
+  window.__lockScroll=function(){if(n++)return;y=window.scrollY;var sw=Math.max(0,innerWidth-h.clientWidth);h.style.scrollBehavior='auto';h.style.overflow='hidden';
+    Object.assign(b.style,{position:'fixed',top:-y+'px',left:'0',right:sw+'px',width:'auto'});};
   window.__unlockScroll=function(){if(!n||--n)return;h.style.overflow='';
     Object.assign(b.style,{position:'',top:'',left:'',right:'',width:''});window.scrollTo(0,y);h.style.scrollBehavior='';};})();
 </script>
@@ -1839,10 +1846,10 @@ html.mvf-aberto .mv{visibility:hidden}
     var p=mini.play();if(p&&p.catch)p.catch(function(){});
     addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);}
   function abrir(){volta=document.activeElement;ev('video_abrir');if(!big.src)big.src='vid/bf.mp4';
-    f.hidden=false;document.documentElement.classList.add('mvf-aberto');if(mini.src)mini.pause();
+    f.hidden=false;document.documentElement.classList.add('mvf-aberto');if(window.__lockScroll)window.__lockScroll();if(mini.src)mini.pause();
     requestAnimationFrame(function(){f.classList.add('on');});
     big.muted=false;big.currentTime=0;var p=big.play();if(p&&p.catch)p.catch(function(){});xf.focus({preventScroll:true});}
-  function fechar(){big.pause();f.classList.remove('on');document.documentElement.classList.remove('mvf-aberto');
+  function fechar(){big.pause();f.classList.remove('on');document.documentElement.classList.remove('mvf-aberto');if(window.__unlockScroll)window.__unlockScroll();
     setTimeout(function(){f.hidden=true;},calmo?0:300);if(!w.hidden&&w.dataset.ok){var p=mini.play();if(p&&p.catch)p.catch(function(){});}
     if(volta&&volta.focus)volta.focus({preventScroll:true});ev('video_fechar');}
   window.__abrirVideo=abrir;
