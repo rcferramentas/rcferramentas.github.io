@@ -150,9 +150,9 @@
 .pbx-cur{font-size:clamp(20px,2vw,24px);margin:.32em .18em 0 0;letter-spacing:-.01em}
 .pbx-int{font-size:clamp(58px,5.6vw,72px)}
 .pbx-cents{font-size:clamp(26px,2.5vw,32px);margin-top:.18em}
-.pbx-off{flex:none;width:86px;height:86px;border-radius:50%;display:grid;place-content:center;text-align:center;color:#fff;background:radial-gradient(90% 90% at 30% 20%,#18A6CF 0%,#0A7391 55%,#07546B 100%);box-shadow:0 12px 24px -12px rgba(8,96,122,.8),inset 0 1px 0 rgba(255,255,255,.3),0 0 0 5px #fff,0 0 0 6px #CFE3EA;transform:rotate(-8deg)}
-.pbx-off b{font-family:var(--head);font-stretch:112%;font-size:27px;font-weight:800;line-height:.95;letter-spacing:-.03em}
-.pbx-off span{font-size:12px;font-weight:800;letter-spacing:.16em;margin-top:2px}
+.pbx-off{flex:none;align-self:center;display:flex;flex-direction:column;align-items:center;gap:3px;padding:10px 14px 11px;border-radius:14px;background:#fff;border:1px solid #CFE3EA;box-shadow:0 8px 18px -14px rgba(8,96,122,.6)}
+.pbx-off span{font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#6B7378}
+.pbx-off b{font-family:var(--head);font-stretch:112%;font-size:28px;font-weight:800;line-height:1;letter-spacing:-.03em;color:#0A7391;font-variant-numeric:tabular-nums}
 .pbx-perks{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 14px}
 .pbx-chip{display:flex;align-items:center;gap:9px;padding:10px 12px;border-radius:12px;font-size:13.5px;font-weight:600;line-height:1.25}
 .pbx-chip svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -165,13 +165,13 @@
   .pbx-tag{font-size:11.5px;letter-spacing:.06em}
   .pbx-body{padding:16px 16px 12px}
   .pbx-int{font-size:60px}
-  .pbx-off{width:76px;height:76px}.pbx-off b{font-size:23px}.pbx-off span{font-size:11px}
+  .pbx-off{padding:9px 11px 10px;border-radius:12px}.pbx-off b{font-size:24px}.pbx-off span{font-size:9.5px}
   .pbx-perks{padding:0 12px 12px;gap:7px}
   .pbx-chip{font-size:12.5px;padding:9px 10px;gap:7px}
 }
 @media (max-width:380px){
   .pbx-int{font-size:50px}.pbx-cents{font-size:24px}.pbx-cur{font-size:18px}
-  .pbx-off{width:66px;height:66px}.pbx-off b{font-size:20px}.pbx-off span{font-size:10px;letter-spacing:.12em}
+  .pbx-off{padding:8px 9px 9px}.pbx-off b{font-size:21px}.pbx-off span{font-size:9px;letter-spacing:.08em}
   .pbx-perks{grid-template-columns:1fr}
   .pbx-stock{font-size:11px}
 }
@@ -1412,7 +1412,7 @@ html{scrollbar-color:#0A7391 #E8F0F3}
             <span class="pbx-de">De <s>R$ 649,00</s> por</span>
             <div class="pbx-price"><span class="pbx-cur">R$</span><span class="pbx-int">137</span><span class="pbx-cents">,90</span></div>
           </div>
-          <div class="pbx-off" aria-hidden="true"><b>79%</b><span>OFF</span></div>
+          <div class="pbx-off" aria-hidden="true"><span>Desconto</span><b>-79%</b></div>
         </div>
         <div class="pbx-perks">
           <span class="pbx-chip pbx-frete"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3.2v2.8h-7"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg><span><b>Frete grátis</b> para todo o Brasil</span></span>
