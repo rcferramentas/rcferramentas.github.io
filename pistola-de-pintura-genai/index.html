@@ -1261,6 +1261,37 @@ header.top{background:linear-gradient(90deg,#1F97C2 0%,#1787B0 48%,#0F6A8C 100%)
 .vid-play{background:#1787B0;box-shadow:0 0 0 10px rgba(47,166,207,.25),0 14px 30px -10px rgba(0,0,0,.5)}
 @media (hover:hover){.vid-snd:hover{background:#1787B0}}
 @media (max-width:767px){.sx-hero .sx-u{width:100%;margin-top:2px}}
+/* Mini player do vídeo */
+.mv{position:fixed;left:16px;top:122px;z-index:90;width:108px;opacity:0;transform:translateY(-8px) scale(.96);transition:opacity .45s ease,transform .45s cubic-bezier(.25,.8,.25,1)}
+.mv.on{opacity:1;transform:none}
+.mv-open{display:block;position:relative;width:100%;aspect-ratio:9/16;padding:0;border:2px solid #fff;border-radius:14px;overflow:hidden;background:#0E1316;cursor:pointer;
+  box-shadow:0 14px 32px -10px rgba(8,30,40,.55),0 0 0 1px rgba(23,135,176,.35);transition:transform .3s cubic-bezier(.25,.8,.25,1),box-shadow .3s ease;-webkit-tap-highlight-color:transparent}
+@media (hover:hover){.mv-open:hover{transform:scale(1.04);box-shadow:0 18px 38px -10px rgba(8,30,40,.65),0 0 0 2px #1787B0}}
+.mv-open:focus-visible{outline:3px solid #1787B0;outline-offset:3px}
+.mv-v{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.mv-open::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 58%,rgba(0,0,0,.7) 100%);pointer-events:none}
+.mv-tag{position:absolute;left:6px;top:6px;z-index:1;display:inline-flex;align-items:center;gap:4px;padding:3px 6px;border-radius:6px;background:rgba(14,19,22,.72);color:#fff;font-size:9.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;line-height:1}
+.mv-tag i{width:6px;height:6px;border-radius:50%;background:#3DDC84;animation:mvpulse 1.6s ease-in-out infinite}
+.mv-play{position:absolute;left:50%;top:50%;z-index:1;width:36px;height:36px;margin:-18px 0 0 -18px;border-radius:50%;display:grid;place-items:center;color:#1787B0;background:rgba(255,255,255,.92);box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.mv-play svg{margin-left:2px}
+.mv-cta{position:absolute;left:0;right:0;bottom:7px;z-index:1;text-align:center;color:#fff;font-size:10.5px;font-weight:700;line-height:1.1;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.mv-x{position:absolute;right:-8px;top:-8px;z-index:2;width:26px;height:26px;border-radius:50%;border:2px solid #fff;background:#141B1F;color:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.35);-webkit-tap-highlight-color:transparent}
+.mv-x::before{content:"";position:absolute;inset:-9px}
+@keyframes mvpulse{0%,100%{opacity:1}50%{opacity:.35}}
+.mvf{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:max(16px,env(safe-area-inset-top)) 16px max(16px,env(safe-area-inset-bottom));background:rgba(5,9,11,.92);opacity:0;transition:opacity .3s ease}
+.mvf.on{opacity:1}
+.mvf-in{display:flex;flex-direction:column;align-items:center;gap:14px;max-height:100%;transform:scale(.96);transition:transform .35s cubic-bezier(.25,.8,.25,1)}
+.mvf.on .mvf-in{transform:none}
+.mvf-v{display:block;height:min(80dvh,calc((100vw - 32px)*16/9));max-height:calc(100dvh - 110px);aspect-ratio:9/16;width:auto;max-width:calc(100vw - 32px);border-radius:16px;background:#000;box-shadow:0 30px 70px -20px rgba(0,0,0,.8)}
+.mvf-buy{min-height:50px;padding:0 30px;border:0;border-radius:12px;font-weight:800;font-size:16px;color:#fff;cursor:pointer;background:linear-gradient(180deg,#1BC48E 0%,#0E9C6E 100%);text-shadow:0 1px 1px rgba(0,70,45,.35);box-shadow:0 10px 24px -10px rgba(14,156,110,.8)}
+.mvf-x{position:absolute;right:max(14px,env(safe-area-inset-right));top:max(14px,env(safe-area-inset-top));width:48px;height:48px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:grid;place-items:center;cursor:pointer;transition:background-color .25s ease}
+@media (hover:hover){.mvf-x:hover{background:rgba(255,255,255,.26)}}
+.mvf-x:focus-visible,.mvf-buy:focus-visible{outline:3px solid #fff;outline-offset:3px}
+html.mvf-aberto .mv{visibility:hidden}
+.mv-t2{display:none}@media (hover:hover) and (pointer:fine){.mv-t1{display:none}.mv-t2{display:inline}}
+.mv[hidden],.mvf[hidden]{display:none!important}
+@media (max-width:767px){.mv{left:10px;top:100px;width:78px}.mv-play{width:30px;height:30px;margin:-15px 0 0 -15px}.mv-play svg{width:15px;height:15px}.mv-cta{font-size:9px;bottom:6px}.mv-tag{font-size:8.5px;padding:3px 5px}}
+@media (prefers-reduced-motion:reduce){.mv,.mvf,.mvf-in,.mv-open{transition:none}.mv-tag i{animation:none}}
 </style>
 <!-- UTMify: pixel -->
 <script>
@@ -1685,6 +1716,23 @@ header.top{background:linear-gradient(90deg,#1F97C2 0%,#1787B0 48%,#0F6A8C 100%)
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
+<!-- VÍDEO: mini player e tela cheia (montado depois que a página carrega) -->
+<div class="mv" id="mv" hidden>
+  <button type="button" class="mv-open" id="mv-open" aria-label="Assistir ao vídeo da pistola em tela cheia, com som" data-btn="video-abrir">
+    <video class="mv-v" id="mv-v" muted loop playsinline preload="none" poster="vid/pistola-capa.webp" aria-hidden="true" tabindex="-1"></video>
+    <span class="mv-tag" aria-hidden="true"><i></i>Vídeo</span>
+    <span class="mv-play" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg></span>
+    <span class="mv-cta" aria-hidden="true"><span class="mv-t1">Toque para ver</span><span class="mv-t2">Clique para ver</span></span>
+  </button>
+  <button type="button" class="mv-x" id="mv-x" aria-label="Fechar o vídeo pequeno" data-btn="video-fechar-mini"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></button>
+</div>
+<div class="mvf" id="mvf" role="dialog" aria-modal="true" aria-label="Vídeo da pistola" hidden>
+  <div class="mvf-in">
+    <video class="mvf-v" id="mvf-v" controls playsinline preload="none" poster="vid/pistola-capa.webp"></video>
+    <button type="button" class="mvf-buy" id="mvf-buy" data-btn="video-quero">Quero a minha pistola</button>
+  </div>
+  <button type="button" class="mvf-x" id="mvf-x" aria-label="Fechar vídeo e voltar ao site" data-btn="video-fechar"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg></button>
+</div>
 <div class="sticky-buy" id="sticky" aria-hidden="true">
   <div class="sb-in">
     <img src="img/m/g-kit-96.webp" width="56" height="56" alt="" loading="lazy">
@@ -1902,6 +1950,40 @@ header.top{background:linear-gradient(90deg,#1F97C2 0%,#1787B0 48%,#0F6A8C 100%)
   let sx=null;im.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
   im.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)show(cur+(d<0?1:-1));sx=null;});
 })();
+</script>
+<script>
+// vídeo: mini player no canto (sem som) e tela cheia com som ao clicar
+(function(){var w=document.getElementById('mv'),f=document.getElementById('mvf');if(!w||!f)return;
+  var mini=document.getElementById('mv-v'),big=document.getElementById('mvf-v'),bt=document.getElementById('mv-open'),
+      xm=document.getElementById('mv-x'),xf=document.getElementById('mvf-x'),buy=document.getElementById('mvf-buy'),
+      tb=document.getElementById('topbar'),calmo=matchMedia('(prefers-reduced-motion: reduce)').matches,volta=null,raf=0;
+  var miniOff=false;
+  function ev(n){try{dataLayer.push(Object.assign({event:n},window.__produto||{}));}catch(e){}}
+  function pos(){raf=0;var base=innerWidth<768?10:16,b=tb?tb.getBoundingClientRect().bottom:0;w.style.top=Math.max(base,b+12)+'px';}
+  function onScroll(){if(!raf)raf=requestAnimationFrame(pos);}
+  function mostrar(){if(w.dataset.ok)return;w.dataset.ok=1;mini.src='vid/pistola-mini.mp4';w.hidden=false;pos();
+    requestAnimationFrame(function(){requestAnimationFrame(function(){w.classList.add('on');});});
+    var p=mini.play();if(p&&p.catch)p.catch(function(){});
+    addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
+    if(tb&&'ResizeObserver' in window)new ResizeObserver(onScroll).observe(tb);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(onScroll);}
+  function abrir(){volta=document.activeElement;ev('video_abrir');if(!big.src)big.src='vid/pistola.mp4';
+    f.hidden=false;document.documentElement.classList.add('mvf-aberto');if(window.__lockScroll)window.__lockScroll();if(mini.src)mini.pause();
+    requestAnimationFrame(function(){f.classList.add('on');});
+    big.muted=false;big.currentTime=0;var p=big.play();if(p&&p.catch)p.catch(function(){});xf.focus({preventScroll:true});}
+  function fechar(){big.pause();f.classList.remove('on');document.documentElement.classList.remove('mvf-aberto');if(window.__unlockScroll)window.__unlockScroll();
+    setTimeout(function(){f.hidden=true;},calmo?0:300);if(!w.hidden&&w.dataset.ok){var p=mini.play();if(p&&p.catch)p.catch(function(){});}
+    if(volta&&volta.focus)volta.focus({preventScroll:true});ev('video_fechar');}
+  window.__abrirVideo=abrir;
+  bt.addEventListener('click',abrir);
+  xf.addEventListener('click',fechar);
+  f.addEventListener('click',function(e){if(e.target===f)fechar();});
+  buy.addEventListener('click',function(){fechar();var c=document.getElementById('comprar');if(c)c.scrollIntoView({behavior:calmo?'auto':'smooth',block:'start'});});
+  addEventListener('keydown',function(e){if(f.hidden)return;if(e.key==='Escape'){e.preventDefault();fechar();}
+    else if(e.key==='Tab'){var q=[big,buy,xf],i=q.indexOf(document.activeElement);if(e.shiftKey&&i<=0){e.preventDefault();xf.focus();}else if(!e.shiftKey&&i===q.length-1){e.preventDefault();big.focus();}}});
+  xm.addEventListener('click',function(e){e.stopPropagation();mini.pause();mini.removeAttribute('src');mini.load();w.classList.remove('on');
+    setTimeout(function(){w.hidden=true;},calmo?0:450);removeEventListener('scroll',onScroll);ev('video_fechar_mini');});
+  function agendar(){setTimeout(function(){('requestIdleCallback' in window)?requestIdleCallback(mostrar,{timeout:2000}):mostrar();},2500);}
+  if(!miniOff){if(document.readyState==='complete')agendar();else addEventListener('load',agendar);}})();
 </script>
 <!-- UTMify: UTMs até o checkout -->
 <script src="https://cdn.utmify.com.br/scripts/utms/latest.js" data-utmify-prevent-xcod-sck data-utmify-prevent-subids async defer></script>
