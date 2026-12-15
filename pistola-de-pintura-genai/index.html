@@ -1307,6 +1307,16 @@ html.mvf-aberto .mv{visibility:hidden}
 .thumbs button:has(img[src*="g-video"])::after{content:"";position:absolute;left:50%;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;background:rgba(255,255,255,.95) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M9 6.5v11l9-5.5z' fill='%231787B0'/%3E%3C/svg%3E") center/16px no-repeat;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 @media (max-width:767px){.vs-play{width:64px;height:64px;margin:-32px 0 0 -32px}.vs-cta{top:calc(50% + 44px);font-size:12.5px}.vs-tag{font-size:11px}}
 @media (prefers-reduced-motion:reduce){.vs-tag i{animation:none}}
+/* faixa do topo em amarelo */
+.topbar .notice{background:#FFE600;color:#0E1316}
+.topbar .notice .bf-pill{background:#0E1316;border-color:#0E1316;color:#FFE600}
+.topbar .notice .bf-sep{background:rgba(14,19,22,.35)}
+.topbar .notice .bf-txt i{color:#0E1316}
+/* selos das lojas de aplicativo no rodapé (sem link) */
+.selos-app{display:flex;flex-wrap:nowrap;justify-content:center;gap:10px}
+.selos-app img{width:122px;height:36px;display:block;flex:none}
+.ft .selos-app{margin-top:22px}
+@media (min-width:900px){footer.ft .ft-bottom{position:relative}.ft .selos-app{position:absolute;left:0;bottom:0;margin:0}}
 </style>
 <!-- UTMify: pixel -->
 <script>
@@ -1714,6 +1724,7 @@ html.mvf-aberto .mv{visibility:hidden}
   </div>
   <div class="wrap ft-bottom">
     <nav class="ft-links" aria-label="Políticas da loja"><a href="../trocas-e-devolucoes.html" data-btn="rodape-trocas">Trocas e devoluções</a><a href="../privacidade.html" data-btn="rodape-privacidade">Privacidade</a><a href="../atendimento.html" data-btn="rodape-atendimento">Atendimento</a></nav>
+    <div class="selos-app"><img src="../img/selo-app-store.webp" width="122" height="36" alt="Disponível na App Store" loading="lazy" decoding="async"><img src="../img/selo-google-play.webp" width="122" height="36" alt="Disponível no Google Play" loading="lazy" decoding="async"></div>
     <p class="ft-legal">RC FERRAMENTAS LTDA | Todos os direitos reservados</p>
   </div>
 </footer>

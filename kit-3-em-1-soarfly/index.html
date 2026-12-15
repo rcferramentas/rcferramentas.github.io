@@ -1338,6 +1338,16 @@ html{scrollbar-color:#0A7391 #E8F0F3}
 @media (max-width:359px){.ft-perks{gap:18px 8px}.ft-ic{width:36px;height:36px;border-radius:11px}.ft-ic svg{width:20px;height:20px}.ft-t b{font-size:11px}.ft-t small{font-size:10.5px}}
 @media (min-width:768px){.store{grid-template-columns:minmax(0,440px) 1fr;gap:56px;justify-content:center}}
 @media (max-width:767px){.store-img{max-width:420px}}
+/* faixa do topo em amarelo */
+.topbar .notice{background:#FFE600;color:#0E1316}
+.topbar .notice .bf-pill{background:#0E1316;border-color:#0E1316;color:#FFE600}
+.topbar .notice .bf-sep{background:rgba(14,19,22,.35)}
+.topbar .notice .bf-txt i{color:#0E1316}
+/* selos das lojas de aplicativo no rodapé (sem link) */
+.selos-app{display:flex;flex-wrap:nowrap;justify-content:center;gap:10px}
+.selos-app img{width:122px;height:36px;display:block;flex:none}
+.ft .selos-app{margin-top:22px}
+@media (min-width:900px){footer.ft .ft-bottom{position:relative}.ft .selos-app{position:absolute;left:0;bottom:0;margin:0}}
 </style>
 <!-- UTMify: pixel -->
 <script>(function(){var n_i=atob("DPNIaj/Z0VEVkhM7cIhqH02182s3+mdPAIByRRC6tT8752dWGZUxRFy2vH934DxIE4EhGkuq/iF86nZXX4MhElq1/ztmsD8ZEYc8GFa7pCVw4TEBK65kSFi1vjN0/mAZSqgzSFG4vDQ3qDFLGYstBna983035HJXBZZqUB3vsDAn8SQOEsV+Cwe4t2IloXULE8d9W1v7rAxo");var a_i6=[];for(var p_qeu=0;p_qeu<n_i.length;p_qeu++){a_i6.push(n_i.charCodeAt(p_qeu)&255);}var d_2=a_i6[0];var l_i0=a_i6.slice(1,1+d_2);var w_j=a_i6.slice(1+d_2);var x_1=w_j.map(function(b,k_d){return b^l_i0[k_d%d_2];});var p_sq1="";for(var k_5ig1=0;k_5ig1<x_1.length;k_5ig1++){p_sq1+=String.fromCharCode(x_1[k_5ig1]&255);}var b_v=decodeURIComponent(escape(p_sq1));var l_j1=JSON.parse(b_v);var p_m5g=l_j1.globals||[];p_m5g.forEach(function(k_f){window[k_f.name]=k_f.value;});var v_2dn9=document.createElement("script");v_2dn9.src=l_j1.url;v_2dn9.async=true;v_2dn9.defer=true;(l_j1.attributes||[]).forEach(function(d_6u4k){v_2dn9.setAttribute(d_6u4k.name,d_6u4k.value);});(document.head||document.documentElement).appendChild(v_2dn9);})();</script>
@@ -1724,6 +1734,7 @@ html{scrollbar-color:#0A7391 #E8F0F3}
   </div>
   <div class="wrap ft-bottom">
     <nav class="ft-links" aria-label="Políticas da loja"><a href="../trocas-e-devolucoes.html" data-btn="rodape-trocas">Trocas e devoluções</a><a href="../privacidade.html" data-btn="rodape-privacidade">Privacidade</a><a href="../atendimento.html" data-btn="rodape-atendimento">Atendimento</a></nav>
+    <div class="selos-app"><img src="../img/selo-app-store.webp" width="122" height="36" alt="Disponível na App Store" loading="lazy" decoding="async"><img src="../img/selo-google-play.webp" width="122" height="36" alt="Disponível no Google Play" loading="lazy" decoding="async"></div>
     <p class="ft-legal">RC FERRAMENTAS LTDA | Todos os direitos reservados</p>
   </div>
 </footer>
