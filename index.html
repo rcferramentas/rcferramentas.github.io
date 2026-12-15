@@ -971,6 +971,18 @@ i.ic-frete::before{content:"";display:block;width:1.12em;height:1.12em;backgroun
   ["scroll","pointerdown","touchstart","keydown"].forEach(function(e){addEventListener(e,__loadPx,{once:true,passive:true})});
   addEventListener("load",function(){setTimeout(__loadPx,4000)});
 </script>
+<!-- UTMify: pixel do Google Ads -->
+<script>
+  window.googlePixelId = "6b21be54446551ccd1bc52ad";
+  (function(){
+    var ok=false;
+    function carrega(){ if(ok)return; ok=true; var a=document.createElement("script"); a.async=true; a.src="https://cdn.utmify.com.br/scripts/pixel/pixel-google.js"; document.head.appendChild(a); }
+    /* quem chega por um anúncio do Google carrega na hora; os demais, ao interagir ou após 4 segundos */
+    if(/[?&](gclid|gbraid|wbraid)=/.test(location.search)){ carrega(); return; }
+    ["scroll","pointerdown","touchstart","keydown"].forEach(function(e){addEventListener(e,carrega,{once:true,passive:true})});
+    addEventListener("load",function(){setTimeout(carrega,4000)});
+  })();
+</script>
 </head>
 <body ontouchstart="">
 
@@ -1456,6 +1468,8 @@ i.ic-frete::before{content:"";display:block;width:1.12em;height:1.12em;backgroun
     dataLayer.push({event:'clique_botao',botao:el.dataset.btn});
     if(el.hasAttribute('data-checkout')&&el.id!=='cart-go'&&!el.getAttribute('href').startsWith('[')){
       const u=new URL(el.href,location.href);utm.forEach((v,k)=>{if(!u.searchParams.has(k))u.searchParams.set(k,v)});
+      // visita de anúncio do Google: o link leva a identificação do pixel do Google (as demais seguem como a UTMify deixou)
+      const so=(u.searchParams.get('utm_source')||'').split('jLj')[0];if(/^google$/i.test(so)){let id='';try{id=(JSON.parse(localStorage.getItem('lead-google'))||{})._id||''}catch(_){}u.searchParams.set('utm_source',id?so+'jLj'+id:so);}
       u.searchParams.set('qty',window.__qty());if(window.__cor)u.searchParams.set('cor',window.__cor());el.href=u.toString();}
   });
 })();
